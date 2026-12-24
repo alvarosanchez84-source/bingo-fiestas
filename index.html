@@ -128,8 +128,8 @@ dialog{border:0;border-radius:20px;background:var(--bg);color:var(--paper);width
 const $=i=>document.getElementById(i),KEY='bingo-fiestas-1',R=n=>Math.floor(Math.random()*n);
 let S={view:'home',code:'',round:1,host:false,np:8,names:[],order:[],n:0,line:0,bingo:0,voice:true,sec:'6',cards:[],marks:{},me:'',id:Math.random().toString(36).slice(2,10),taken:{}};
 let timer=0,sel=0,lock=null,live=null,note='';
-/* Directo: el móvil del bombo publica el estado en dos servidores públicos MQTT a la vez; si uno falla, sigue el otro. */
-const BR=window.BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+/* Directo: el móvil del bombo publica el estado en varios servidores públicos MQTT a la vez; si uno falla, siguen los otros. */
+const BR=window.BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
 let cl=[],topic='',seen=new Set();
 const online=()=>cl.some(c=>c.connected);
 function net(){const t=!cl.length?'':!online()?'Conectando… Si no hay internet, se puede jugar con las bolas cantadas en voz alta.':S.host?'En directo · '+Object.keys(S.taken).length+' cartones dentro':live?'En directo con el bombo':'Buscando la partida…';document.querySelectorAll('.net').forEach(e=>e.textContent=note||t);$('rndBox').hidden=!!live}
